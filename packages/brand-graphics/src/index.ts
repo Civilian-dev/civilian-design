@@ -44,10 +44,11 @@ export type {
   Direction,
   Paint,
   PatternOptions,
+  Scale,
   Tile,
   Turn,
 } from "./pattern.js";
-export { CSS_PAINT, TILES } from "./pattern.js";
+export { CSS_PAINT, SCALES, TILES } from "./pattern.js";
 export { kit };
 
 /**
