@@ -60,7 +60,7 @@ describe("calloutArt", () => {
     const svg = calloutArt();
     expect(svg).toContain('data-direction="edge"');
     expect(svg).toContain('data-noise="soft"');
-    expect(svg).toContain('data-size="12"');
+    expect(svg).toContain('data-size="16"');
     expect(svg).toContain('data-tile="triangle"');
   });
 

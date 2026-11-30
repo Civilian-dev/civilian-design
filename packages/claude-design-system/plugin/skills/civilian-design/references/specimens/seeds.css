@@ -165,9 +165,9 @@ header.cv-window nav {
 .cv-window-foot nav + .cv-label {
   margin-left: auto;
 }
-/* The strip runs edge to edge: three rows of whole tiles. */
+/* The strip runs edge to edge: three rows of regular (32px) tiles. */
 .cv-strip {
-  height: calc(var(--spacing-6) * 3);
+  height: calc(var(--spacing-8) * 3);
 }
 
 /* --- card ------------------------------------------------------------------- */
@@ -606,16 +606,17 @@ header.cv-window nav {
 }
 .seed-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 240px);
+  grid-template-columns: repeat(auto-fill, 256px);
   gap: var(--spacing-8);
 }
+/* 256px holds whole tiles at every scale: 16, 8 or 4 across. */
 .seed-swatch .cv-feature {
-  height: 240px;
+  height: 256px;
   margin-bottom: var(--spacing-2);
   outline: var(--cv-hairline) solid var(--colors-border-default);
 }
 .seed-callout-art {
-  height: 120px;
+  height: 128px;
   margin: 0 0 var(--spacing-2);
 }
 .seed-callout-art .cv-callout-art {

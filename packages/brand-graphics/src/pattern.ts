@@ -19,6 +19,15 @@ export const TILES = [
   "check",
 ] as const;
 
+/**
+ * Tile sizes in px. Regular is the default; fine is for callout art and
+ * other small boxes; coarse is for large areas. Size a box to a whole number
+ * of tiles at the scale it uses.
+ */
+export const SCALES = { fine: 16, regular: 32, coarse: 64 } as const;
+
+export type Scale = keyof typeof SCALES;
+
 export type Tile = (typeof TILES)[number] | "none";
 export type Turn = 0 | 90 | 180 | 270;
 export type Direction = "down" | "diagonal" | "edge";
@@ -46,7 +55,7 @@ export interface PatternOptions {
   tile: Tile;
   turn?: Turn;
   dir?: Direction;
-  /** Tile size in px. Size the box to a whole number of tiles. */
+  /** Tile size in px, from `SCALES`. Size the box to a whole number of tiles. */
   size?: number;
   /** Soft noise for interface surfaces; crisp noise is for artwork. */
   soft?: boolean;
@@ -84,7 +93,7 @@ function noise(id: string, seed: number, soft: boolean, to: string): string {
 
 /** A pattern as an inline SVG string that fills its box. */
 export function pattern(kit: Kit, o: PatternOptions): string {
-  const t = o.size ?? 24;
+  const t = o.size ?? SCALES.regular;
   const dir = o.dir ?? "down";
   const seed = o.seed ?? 1;
   const id = o.id ?? `cv-${o.tile}-${o.turn ?? 0}-${dir}-${t}-s${seed}`;
@@ -141,7 +150,7 @@ export function calloutArt(kit: Kit, o: CalloutArtOptions = {}): string {
     tile: o.tile ?? "triangle",
     turn: o.turn,
     dir: "edge",
-    size: 12,
+    size: SCALES.fine,
     soft: true,
     seed: o.seed,
     id: o.id,
