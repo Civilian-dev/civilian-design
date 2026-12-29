@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "figcraft": {
+      "type": "stdio",
+      "command": "/opt/homebrew/bin/figcraft-cli",
+      "args": [],
+      "env": {}
+    }
+  }
+}
