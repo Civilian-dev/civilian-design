@@ -5,6 +5,7 @@
   "fixed": [["@civilian-dev/*"]],
   "linked": [],
   "access": "restricted",
+  "format": false,
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [],
