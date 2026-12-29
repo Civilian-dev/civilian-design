@@ -4,6 +4,8 @@ Staged plan for the Civilian Dev brand guide and the work that follows it. Each 
 
 Status key: `[x]` done, `[~]` started, `[ ]` not started. Update the boxes as stages land.
 
+Status last checked against the code on 29 Dec 2026. Stages 1 and 2 describe the work as it was first built; `DESIGN.md` and the package READMEs describe it as it is now.
+
 ## Brief
 
 Civilian Dev is a personal profile and a home for coding libraries, articles and other projects. The brand is simple, clean and spacious, professional and utilitarian. It is made by someone who makes technology, but it must not look nerdy.
@@ -95,9 +97,9 @@ Goal: a lower-reasoning model can work on one package without reading the others
 - `[ ]` Add a short `AGENTS.md` (or README section) per package covering only its inputs, outputs and tests.
 - Done when: each package's notes name its inputs, outputs, build command and test command, and the root file links to `DESIGN.md` and this plan.
 - Done so far: the root `AGENTS.md` exists and links to `DESIGN.md` and this plan, `CLAUDE.md` is only `@AGENTS.md`, and the git process (squash merging, PR titles, commits on a branch, picking up a branch) is documented in its "Git and PRs" section (PR #18).
-- Not done: the root file does not yet spell out the dependency direction or the release workflow.
+- Not done: the root file does not yet spell out the dependency direction or the release workflow. Package READMEs exist, except for `design-tokens`; they have not been checked against the "done when" list.
 
-### Stage 4: harden `brand-graphics` into a package `[ ]`
+### Stage 4: harden `brand-graphics` into a package `[~]`
 
 - Wire `build` (`tsx scripts/build.ts`) to write `dist/`: the SVG sources, a typed manifest (`shapes`, `lines`, `patterns` with viewBox and path data) and the `compose()` function as an importable module.
 - Read colours from `@civilian-dev/design-tokens/resolved` only (already the case in the composer); add the workspace dependency.
@@ -105,6 +107,8 @@ Goal: a lower-reasoning model can work on one package without reading the others
 - Add `examples/` to the CI drift check and to `biome.json` ignores if needed.
 - Rasterise Open Graph images to PNG with embedded fonts (resvg plus the Poppins and Instrument Sans files) since most social crawlers do not accept SVG.
 - Changeset, publish config, README. Decide whether the package is published or private.
+- Done so far: the package builds `dist/`, reads colours from `design-tokens`, has tests and PNG output, and is published.
+- Not checked: the typed manifest, and the tests for text-zone overlap and ink count, against the design as it is now.
 
 ### Stage 5: component library `[ ]`
 
@@ -118,11 +122,13 @@ Goal: a lower-reasoning model can work on one package without reading the others
 - `apps/storybook`: MDX pages for principles, colour use, typography, layout, graphics system (live composer with seed, scheme and recipe controls), then stories for each component, article layouts, callouts, banners, menus and controls.
 - MDX pages quote `DESIGN.md` sections rather than restating them.
 
-### Stage 7: Claude plugin and skill `[ ]`
+### Stage 7: Claude plugin and skill `[~]`
 
 - Extend `packages/claude-design-system/scripts` to ship `DESIGN.md` and the brand-graphics manifest and sources in the plugin's `references/` and in the Design System artifact bundle.
 - Update the generated `SKILL.md` text so agents load `DESIGN.md` rules before producing any visual.
 - Add a build check that the `DESIGN.md` front matter matches `resolved.json` (fail on drift).
+- Done so far: the plugin ships `DESIGN.md`, the brand-graphics README and the pattern CSS; `SKILL.md` tells agents to read the guide first; the front matter is generated from the tokens and tested.
+- Not done: the manifest and sources are not shipped, and `DESIGN.md` was not found in the Design System artifact bundle.
 
 ## Token requests (for Figma)
 
