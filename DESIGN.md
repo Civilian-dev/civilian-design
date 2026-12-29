@@ -241,7 +241,7 @@ A pattern is always the same thing: one tile repeated on a square grid in the co
 | -------- | --------------------------------------------------------------------------- |
 | Tile     | triangle, quarter-disc, half-disc, disc, check; or none, for grain           |
 | Turn     | quarter turns                                                               |
-| Scale    | whole tiles across the region: fine, regular or coarse                      |
+| Scale    | fine 16px, regular 32px (default), coarse 64px (`SCALES`); whole tiles across the region |
 | Gradient | down, diagonal, or from one edge                                            |
 | Pair     | ink into red (default), ink into teal (beside other warm colour), salmon into red |
 | Noise    | crisp in artwork; soft on interface surfaces                                |

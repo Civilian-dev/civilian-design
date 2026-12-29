@@ -296,6 +296,8 @@ export type ContainerValue = string | number | CssVars | AnyString
 
 export type ContrastValue = string | number | CssVars | AnyString
 
+export type DValue = string | number | CssVars | AnyString
+
 export type DebugValue = boolean | CssVars | AnyString | AnyNumber
 
 export type DropShadowsValue = CssGlobals | TokenValue<"dropShadows"> | CssVars | AnyString | AnyNumber
@@ -1078,7 +1080,7 @@ interface LocalSystemProperties {
   cursor?: ConditionalValue<PropertyValueMap["cursor"]>
   cx?: ConditionalValue<CssAny>
   cy?: ConditionalValue<CssAny>
-  d?: ConditionalValue<CssAny>
+  d?: ConditionalValue<DValue | CssAny>
   direction?: ConditionalValue<CssAny>
   display?: ConditionalValue<PropertyValueMap["display"]>
   dominantBaseline?: ConditionalValue<PropertyValueMap["dominantBaseline"] | AnyString>

@@ -22,6 +22,7 @@ import {
   type PatternOptions as LibPatternOptions,
   calloutArt as libCalloutArt,
   pattern as libPattern,
+  SCALES,
 } from "../src/pattern";
 
 const out = fileURLToPath(
@@ -338,10 +339,10 @@ const patternsPage = `<main class="cv-main" data-audit="sheet">
 <p class="seed-note">One construction: a tile repeated on a square grid, over a two-colour noise gradient. Each row turns one dial.</p>
 ${seed("tiles", "Tile", "Which piece is repeated. Grain is the gradient alone, with one anchored piece.", `<div class="seed-grid">${swatch("Triangle", { tile: "triangle" })}${swatch("Quarter-disc", { tile: "quarter-disc" })}${swatch("Half-disc", { tile: "half-disc" })}${swatch("Disc", { tile: "disc" })}${swatch("Check", { tile: "check" })}${swatch("Grain", { tile: "none", dir: "diagonal" })}</div>`)}
 ${seed("turns", "Turn", "Quarter turns only.", `<div class="seed-grid">${swatch("0", { tile: "triangle" })}${swatch("90", { tile: "triangle", turn: 90 })}${swatch("180", { tile: "triangle", turn: 180 })}${swatch("270", { tile: "triangle", turn: 270 })}</div>`)}
-${seed("scales", "Scale", "Always whole tiles across the box.", `<div class="seed-grid">${swatch("Fine · 20 across", { tile: "triangle", size: 12 })}${swatch("Regular · 10 across", { tile: "triangle", size: 24 })}${swatch("Coarse · 6 across", { tile: "triangle", size: 40 })}</div>`)}
+${seed("scales", "Scale", "Always whole tiles across the box.", `<div class="seed-grid">${swatch(`Fine · ${SCALES.fine}px`, { tile: "triangle", size: SCALES.fine })}${swatch(`Regular · ${SCALES.regular}px`, { tile: "triangle", size: SCALES.regular })}${swatch(`Coarse · ${SCALES.coarse}px`, { tile: "triangle", size: SCALES.coarse })}</div>`)}
 ${seed("gradients", "Gradient", "The direction the two colours dissolve in.", `<div class="seed-grid">${swatch("Down", { tile: "quarter-disc", dir: "down" })}${swatch("Diagonal", { tile: "quarter-disc", dir: "diagonal" })}${swatch("From an edge", { tile: "quarter-disc", dir: "edge" })}</div>`)}
 ${seed("pairs", "Pair", "The two colours. Ink into red by default; ink into teal beside other warm colour.", `<div class="seed-grid">${swatch("Ink to red", { tile: "triangle" })}${swatch("Ink to teal", { tile: "triangle" }, "--cv-pattern-to:var(--colors-teal-500)")}${swatch("Salmon to red", { tile: "triangle" }, "--cv-pattern-from:var(--colors-accent-solid)")}</div>`)}
-${seed("noise", "Noise", "Crisp in artwork (the card, the footer strip). Soft on interface surfaces (callouts), where it must not compete with text.", `<div class="seed-grid">${swatch("Crisp", { tile: "triangle", size: 16, dir: "edge" })}${swatch("Soft", { tile: "triangle", size: 16, dir: "edge", soft: true })}</div>`)}
+${seed("noise", "Noise", "Crisp in artwork (the card, the footer strip). Soft on interface surfaces (callouts), where it must not compete with text.", `<div class="seed-grid">${swatch("Crisp", { tile: "triangle", size: SCALES.fine, dir: "edge" })}${swatch("Soft", { tile: "triangle", size: SCALES.fine, dir: "edge", soft: true })}</div>`)}
 ${seed("callout-art", "Callout art", "Soft noise in the hue's tone, a fine tile in the tint over it.", `<div class="seed-grid">${calloutSwatch("salmon")}${calloutSwatch("gold")}${calloutSwatch("teal")}${calloutSwatch("violet")}</div>`)}
 </main>`;
 
@@ -368,6 +369,7 @@ const OPEN: Open[] = [];
 
 /** Decided items: the question and the answer, newest round first. */
 const DECIDED: [question: string, answer: string, by: string][] = [
+  ["Tile sizes", "Fine 16px, regular 32px, coarse 64px", "You, 30 Nov"],
   [
     "Label typeface",
     "Instrument Sans, weight 600, uppercase with wide tracking. This is what the tokens already say",
