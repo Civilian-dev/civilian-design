@@ -1,5 +1,16 @@
 # @civilian-dev/brand-graphics
 
+## 0.3.0
+
+### Minor Changes
+
+- 6c8544b: Tile sizes are now one step larger and named in `SCALES`: fine 16px, regular 32px, coarse 64px. `pattern()` and `texture()` default to regular (was 24px) and `calloutArt()` uses fine (was 12px).
+
+### Patch Changes
+
+- @civilian-dev/brand-fonts@0.3.0
+  - @civilian-dev/design-tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
