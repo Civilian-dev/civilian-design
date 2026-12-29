@@ -4,7 +4,14 @@
  * Card), drawn as a standalone image: a 2px ink frame of six cells on the
  * card's own ground, with an optional pattern in the feature cell.
  */
-import { calloutArt, pattern, TILES, type Tile, type Turn } from "./pattern.js";
+import {
+  calloutArt,
+  pattern,
+  SCALES,
+  TILES,
+  type Tile,
+  type Turn,
+} from "./pattern.js";
 
 export interface Piece {
   w: number;
@@ -625,7 +632,7 @@ export function texture(kit: Kit, hex: Hex, o: TextureOptions): string {
   const svg = pattern(kit, {
     tile: o.tile ?? "quarter-disc",
     turn: o.turn,
-    size: o.size ?? 24,
+    size: o.size ?? SCALES.regular,
     dir: "down",
     seed: o.seed,
     id: `texture-${o.theme}-s${o.seed}`,
