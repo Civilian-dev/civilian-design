@@ -17,8 +17,9 @@ jobs:
         with:
           cache: true
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
+      # Build first: packages type-check against the built output of the ones they use.
       - run: pnpm build
+      - run: pnpm check
       - name: Check generated files are up to date
         run: |
           git add -N .
