@@ -12,7 +12,7 @@ A Project's cloud threads read `AGENTS.md` and `.claude/agents/`. They do not re
 | Goal              | An agent given the guide, the tokens and the packages can build an on-brand theme without being corrected                                                                  |
 | Repository        | `Civilian-dev/civilian-design`                                                                                                                                             |
 | Coordinator model | Opus                                                                                                                                                                       |
-| Threads model     | Opus, medium effort. Ask for a smaller model on mechanical tasks                                                                                                           |
+| Threads model     | Sonnet, medium effort. Several threads at once use the plan's limits quickly, so ask for Opus on planning and design work                                                  |
 | Environment       | `civilian-design`: **Limited** network access with package managers allowed, `scripts/cloud-setup.sh` as the setup script, and `BRAND_AUDIT_CHROME=/usr/bin/google-chrome` |
 | Account plugin    | `compound-engineering`, added at claude.ai/customize/plugins from the `EveryInc/compound-engineering-plugin` marketplace                                                   |
 

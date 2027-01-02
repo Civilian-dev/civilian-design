@@ -74,6 +74,18 @@ Feature work runs through the [Compound Engineering](https://github.com/EveryInc
 - The skills come from the `compound-engineering` package: `pnpm install` links them into `.claude/skills/`, which git ignores. To update, change the tag in `package.json`. It is an optional dependency because cloud sessions cannot download it from GitHub; they get the plugin from the claude.ai account instead.
 - The claude.ai Project for this repo is described in `docs/claude-project.md`.
 
+### Roles
+
+Three agents in `.claude/agents/` add what the loop's own subagents lack. The skills do not call them, so the session running the skill does, and passes on the whole brief: agents do not see the conversation.
+
+| When                                                                                                         | Agent                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Before the plan is final, if it adds or changes a token, a package, a public export or a rule in `DESIGN.md` | `design-system-architect`                      |
+| A design question needs options to compare                                                                   | `design-engineer`, one per option, in parallel |
+| How something looks has changed, before the PR is marked ready                                               | `design-critic`                                |
+
+Engineering review is `/ce-code-review`, which holds changes to `CODING_STANDARDS.md`. Read that file before writing code. Skip the roles for changes that do not need them.
+
 ## Asking for design decisions
 
 A decision is only as good as the user's ability to compare the options. These rules apply whenever work needs the user to choose.
