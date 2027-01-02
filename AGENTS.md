@@ -71,7 +71,9 @@ Feature work runs through the [Compound Engineering](https://github.com/EveryInc
 
 - Plans go in `docs/plans/` and learnings in `docs/solutions/`. Search `docs/solutions/` before working in an area it covers.
 - The rules in this file apply to everything the skills do. Where a skill's default differs (commits, PRs, asking for decisions), follow this file.
-- The skills come from the `compound-engineering` package: `pnpm install` links them into `.claude/skills/`, which git ignores. To update, change the tag in `package.json`. It is an optional dependency because cloud sessions cannot download it from GitHub; they get the plugin from the claude.ai account instead.
+- The skills come from the `compound-engineering` package: `pnpm install` links them into `.claude/skills/`, which git ignores. It is an optional dependency so that a failed download from GitHub does not fail the install.
+- Cloud threads start without these skills, because the links only exist after `pnpm install`. Run it first. The skills can be called from the next message in the thread; until then, read `.claude/skills/<name>/SKILL.md` and follow it.
+- To update the skills, change the tag in `package.json`, run `pnpm install` and commit `pnpm-lock.yaml` with it. Do not also add the plugin to the claude.ai account or install it in Claude Code: that loads a second copy whose version this repo does not control.
 - The claude.ai Project for this repo is described in `docs/claude-project.md`.
 
 ### Roles

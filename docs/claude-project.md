@@ -6,15 +6,17 @@ A Project's cloud threads read `AGENTS.md` and `.claude/agents/`. They do not re
 
 ## Settings
 
-| Setting           | Value                                                                                                                                                                      |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name              | Civilian Design                                                                                                                                                            |
-| Goal              | An agent given the guide, the tokens and the packages can build an on-brand theme without being corrected                                                                  |
-| Repository        | `Civilian-dev/civilian-design`                                                                                                                                             |
-| Coordinator model | Opus                                                                                                                                                                       |
-| Threads model     | Sonnet, medium effort. Several threads at once use the plan's limits quickly, so ask for Opus on planning and design work                                                  |
-| Environment       | `civilian-design`: **Limited** network access with package managers allowed, `scripts/cloud-setup.sh` as the setup script, and `BRAND_AUDIT_CHROME=/usr/bin/google-chrome` |
-| Account plugin    | `compound-engineering`, added at claude.ai/customize/plugins from the `EveryInc/compound-engineering-plugin` marketplace                                                   |
+| Setting              | Value                                                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Name                 | Civilian Design                                                                                                                                                          |
+| Goal                 | An agent given the guide, the tokens and the packages can build an on-brand theme without being corrected                                                                |
+| Repository           | `Civilian-dev/civilian-design`                                                                                                                                           |
+| Coordinator model    | Opus                                                                                                                                                                     |
+| Threads model        | Sonnet, medium effort. Several threads at once use the plan's limits quickly, so ask for Opus on planning and design work                                                |
+| Environment          | `Design System`: **Limited** network access with package managers allowed, `scripts/cloud-setup.sh` as the setup script, and `BRAND_AUDIT_CHROME=/usr/bin/google-chrome` |
+| Compound Engineering | Nothing to set. The skills come from `pnpm install`, as `AGENTS.md` describes                                                                                            |
+
+The environment keeps its own copy of the setup script. When `scripts/cloud-setup.sh` changes, paste it in again. New threads pick it up; running ones do not.
 
 ## Project instructions
 
