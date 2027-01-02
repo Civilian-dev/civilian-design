@@ -2,5 +2,18 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "enabledPlugins": {
     "figma@claude-plugins-official": true
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/packages/design-tokens/src/tokens.json)",
+      "Edit(/packages/design-tokens/dist/**)",
+      "Edit(/packages/brand-fonts/dist/**)",
+      "Edit(/packages/claude-design-system/plugin/**)",
+      "Edit(/packages/claude-design-system/design-system/**)",
+      "Edit(/packages/brand-graphics/examples/**)",
+      "Edit(/packages/brand-graphics/src/kit.ts)",
+      "Edit(/packages/panda-design-preset/src/preset.ts)",
+      "Edit(/docs/brand-seeds/*.html)"
+    ]
   }
 }

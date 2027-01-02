@@ -160,3 +160,10 @@ vite.config.ts.timestamp-*
 # panda fixture output
 test/fixture/styled-system
 test/fixture/out
+
+# agent skills linked from node_modules; pnpm lists the links in this file
+.claude/skills/.gitignore
+
+# compound-engineering scratch and personal settings
+.context/
+.compound-engineering/config.local.yaml

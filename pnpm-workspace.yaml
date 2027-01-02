@@ -6,3 +6,11 @@ packages:
 allowBuilds:
   esbuild: true
   "@parcel/watcher": false
+
+# Agent skills that `pnpm install` links from node_modules into .claude/skills.
+skills:
+  dirs:
+    - .claude/skills
+permissions:
+  "compound-engineering@git+https://github.com/EveryInc/compound-engineering-plugin.git":
+    skills: true

@@ -175,6 +175,10 @@ importers:
       typescript:
         specifier: 7.1.2
         version: 7.1.2
+    optionalDependencies:
+      compound-engineering:
+        specifier: github:EveryInc/compound-engineering-plugin#compound-engineering-v3.44.1
+        version: https://codeload.github.com/EveryInc/compound-engineering-plugin/tar.gz/11dc80f7fcdab434fd32267c1f7b0ecfc5102f80
 
   docs/brand-demo:
     dependencies:
@@ -1378,11 +1382,22 @@ packages:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
+  citty@0.1.6:
+    resolution: {integrity: sha512-tskPPKEs8D2KPafUypv2gxwJP8h/OaJmC82QQGGDQcHvXX43xF2VDACcJVmZ0EuSxkpO9Kc4MlrA3q0+FG58AQ==}
+
   citty@0.2.2:
     resolution: {integrity: sha512-+6vJA3L98yv+IdfKGZHBNiGW5KHn22e/JwID0Strsz8h4S/csAu/OuICwxrg44k5MRiZHWIo8XXuJgQTriRP4w==}
 
   colorjs.io@0.7.1:
     resolution: {integrity: sha512-LY7OHnJZxHwT5UlzNa9bbhHHDbzB6yE5+3MIPwJEQKRvSCt/T4G7epsj+9j2BExUIIfXFIJGsIXUKdfrK9Q5tA==}
+
+  compound-engineering@https://codeload.github.com/EveryInc/compound-engineering-plugin/tar.gz/11dc80f7fcdab434fd32267c1f7b0ecfc5102f80:
+    resolution: {gitHosted: true, integrity: sha512-8wWiRz8RqYREEBr9HqyYWKWqkucu1plBWdxuhGYKb4aasKjyxSqCg3cpvULupafTnBWVdEdHnDGB2AnRLCqvRA==, tarball: https://codeload.github.com/EveryInc/compound-engineering-plugin/tar.gz/11dc80f7fcdab434fd32267c1f7b0ecfc5102f80}
+    version: 3.44.1
+
+  consola@3.4.2:
+    resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
+    engines: {node: ^14.18.0 || >=16.10.0}
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -1463,6 +1478,10 @@ packages:
 
   jju@1.4.0:
     resolution: {integrity: sha512-8wb9Yw966OSxApiCt0K3yNJL8pnNeIv+OEq2YMidz4FKP6nonSRoOXc80iXY4JaN2FC11B9qsNmDsm+ZOfMROA==}
+
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
+    hasBin: true
 
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
@@ -2509,9 +2528,23 @@ snapshots:
 
   chai@6.3.0: {}
 
+  citty@0.1.6:
+    dependencies:
+      consola: 3.4.2
+    optional: true
+
   citty@0.2.2: {}
 
   colorjs.io@0.7.1: {}
+
+  compound-engineering@https://codeload.github.com/EveryInc/compound-engineering-plugin/tar.gz/11dc80f7fcdab434fd32267c1f7b0ecfc5102f80:
+    dependencies:
+      citty: 0.1.6
+      js-yaml: 4.3.3
+    optional: true
+
+  consola@3.4.2:
+    optional: true
 
   detect-libc@2.1.2: {}
 
@@ -2594,6 +2627,11 @@ snapshots:
   javascript-stringify@2.1.0: {}
 
   jju@1.4.0: {}
+
+  js-yaml@4.3.3:
+    dependencies:
+      argparse: 2.0.1
+    optional: true
 
   jsonc-parser@3.3.1: {}
 
