@@ -19,5 +19,8 @@
     "@biomejs/biome": "2.6.12",
     "@changesets/cli": "3.2.0",
     "typescript": "7.1.2"
+  },
+  "optionalDependencies": {
+    "compound-engineering": "github:EveryInc/compound-engineering-plugin#compound-engineering-v3.44.1"
   }
 }
